@@ -6,8 +6,15 @@ wb = openpyxl.load_workbook("data_workbook.xlsx")
 # Select the active sheet
 sheet = wb.active
 
-# Read and print the data
-for row in sheet.iter_rows(min_row=1, max_row=3, values_only=True):
-    print(row)
-#edit 1
-#edit from co-1
+# Write data to specific cells
+sheet["A1"] = "Name"
+sheet["B1"] = "Age"
+
+sheet["A2"] = "Alice"
+sheet["B2"] = 25
+
+sheet["A3"] = "Bob"
+sheet["B3"] = 30
+
+# Save the workbook
+wb.save("data_workbook.xlsx")
